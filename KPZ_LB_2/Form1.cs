@@ -8,6 +8,7 @@ namespace KPZ_LB_2
         public Form1()
         {
             InitializeComponent();
+            UiTheme.Theme.Apply(this);
         }
 
         private void ShowPizza(Pizzeria pizzeria)
