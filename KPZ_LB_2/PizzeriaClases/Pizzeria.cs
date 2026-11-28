@@ -1,21 +1,17 @@
 ﻿using KPZ_LB_2.PizzaClases;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace KPZ_LB_2.PizzeriaClases
 {
     abstract class Pizzeria
     {
+        /// <summary>Фабричний метод: кожна піцерія створює свою піцу.</summary>
         public abstract Pizza CreatePizza();
 
-        public void PreparePizza()
+        /// <summary>Створює і готує піцу, повертаючи текст замовлення.</summary>
+        public string PreparePizza()
         {
             Pizza pizza = CreatePizza();
-            pizza.Prepare();
-            Console.WriteLine(pizza.GetDescription());
+            return pizza.Prepare() + Environment.NewLine + pizza.GetDescription();
         }
     }
 }

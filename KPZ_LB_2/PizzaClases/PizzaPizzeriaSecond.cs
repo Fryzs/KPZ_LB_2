@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace KPZ_LB_2.PizzaClases
+﻿namespace KPZ_LB_2.PizzaClases
 {
     class PizzaPizzeriaSecond : Pizza
     {
@@ -16,15 +10,7 @@ namespace KPZ_LB_2.PizzaClases
             Price = 180.0;
         }
 
-        public override void Prepare()
-        {
-            Console.WriteLine("Готується піца Пепероні з товстим тістом і гострим соусом.");
-        }
-
-        public override string GetDescription()
-        {
-            return $"{Name}: {Dough}, {Sauce}, ціна {Price} грн";
-        }
+        public override string Prepare() => "Готується піца Пепероні з товстим тістом і гострим соусом.";
     }
 }
 

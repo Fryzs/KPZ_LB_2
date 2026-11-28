@@ -1,7 +1,5 @@
-using KPZ_LB_2.PizzaClases;
+﻿using KPZ_LB_2.PizzaClases;
 using KPZ_LB_2.PizzeriaClases;
-using Microsoft.VisualBasic.ApplicationServices;
-using System.Diagnostics;
 
 namespace KPZ_LB_2
 {
@@ -12,34 +10,27 @@ namespace KPZ_LB_2
             InitializeComponent();
         }
 
-        private void Form1_Load(object sender, EventArgs e)
-        {
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            ShowPizza(new PizzeriaFirst());
-        }
         private void ShowPizza(Pizzeria pizzeria)
         {
+            // Фабричний метод: конкретна піцерія вирішує, яку піцу створити.
             Pizza pizza = pizzeria.CreatePizza();
-            pizza.Prepare();
-            textBox1.Text =
-                $"�����: {pizza.Name}\r\n" +
-                $"ҳ���: {pizza.Dough}\r\n" +
-                $"����: {pizza.Sauce}\r\n" +
-                $"ֳ��: {pizza.Price} ���\r\n\r\n" +
-                $"����: {pizza.GetDescription()}";
+            textBox1.Lines = new[]
+            {
+                $"Назва: {pizza.Name}",
+                $"Тісто: {pizza.Dough}",
+                $"Соус: {pizza.Sauce}",
+                $"Ціна: {pizza.Price} грн",
+                "",
+                $"Опис: {pizza.GetDescription()}",
+                // Раніше цей текст писався в консоль, якої у WinForms не видно.
+                $"Приготування: {pizza.Prepare()}",
+            };
         }
 
-        private void button2_Click(object sender, EventArgs e)
-        {
-            ShowPizza(new PizzeriaSecond());
-        }
+        private void button1_Click(object sender, EventArgs e) => ShowPizza(new PizzeriaFirst());
 
-        private void button3_Click(object sender, EventArgs e)
-        {
-            ShowPizza(new PizzeriaThird());
-        }
+        private void button2_Click(object sender, EventArgs e) => ShowPizza(new PizzeriaSecond());
+
+        private void button3_Click(object sender, EventArgs e) => ShowPizza(new PizzeriaThird());
     }
 }
